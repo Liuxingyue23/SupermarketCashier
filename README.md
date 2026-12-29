@@ -2,6 +2,8 @@
 
 一套 C++17、Qt Widgets 和 SQLite 实现的超市收银系统。桌面端负责收银、库存与经营分析，浏览器终端可通过同一台主机的服务协同收款。项目源自小组编程实训，2.1 与 3.0 为在小组原有成果基础上的后续改进。
 
+[![Windows CI](https://github.com/Liuxingyue23/SupermarketCashier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Liuxingyue23/SupermarketCashier/actions/workflows/ci.yml) · [MIT](LICENSE) · [版本下载](https://github.com/Liuxingyue23/SupermarketCashier/releases/latest)
+
 [快速体验](#体验一次完整交易) · [用户管理](#用户管理) · [多终端收银](#多终端收银) · [经营分析](#经营分析) · [构建与测试](#构建与测试)
 
 **3.0.1** 修复了跨日退款在 CSV 中被当作文本的问题，增加旧商品库预检和控制台密码隐藏。公开源码与便携包使用分类图标，保留 150 种示例商品。可自行添加已获授权的本地图片，详见 [素材说明](ASSETS.md)。
@@ -10,7 +12,7 @@
 
 ## 体验一次完整交易
 
-1. 解压 Windows 便携包到可写目录，运行 `SupermarketCashier.exe`。首次启动设置管理员 `admin` 的密码，至少 8 位。没有预置通用密码。
+1. 按下方 [构建与测试](#构建与测试) 步骤生成 Windows 便携包，进入可写的 `build/portable/bin` 目录，运行 `SupermarketCashier.exe`。首次启动设置管理员 `admin` 的密码，至少 8 位。没有预置通用密码。
 2. 搜索商品或扫描条码。可用示例编号 `1001` 和 `1002`，各买一件应收 7.00 元。按 F2 输入 10 元，小票应显示找零 3 元。
 3. 点击“订单与流水”，按小票单号查找交易。管理员可填写原因登记整单退款并回补库存。只记录线下支付与退款，不连接真实支付渠道。
 4. 打开“经营看板”，选择每日收支、退款记录、当前库存等报表，导出 CSV 或 PDF。库存管理中的归档保留商品及其库存，管理员可从看板的“已归档”恢复。
