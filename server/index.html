@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快乐购 · 分店收银台</title><link rel="stylesheet" href="/pos.css">
+<header><b>快乐购　/　终端收银</b><span id="account"></span><button id="exit" hidden>退出</button></header>
+<p id="msg" role="status"></p>
+<form id="login"><small>快乐购　3.0.1</small><h1>登录收银台</h1>
+<label>用户名<input name="username" autocomplete="username" required></label>
+<label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">登录</button></form>
+<main hidden id="pos">
+<section><div class="line"><input id="filter" placeholder="条码或商品名，回车加入" aria-label="搜索商品"><button id="sync">刷新</button></div>
+<div id="products"></div></section>
+<aside><h2>当前订单</h2><div id="cart"></div>
+<div class="line"><button id="hold">挂单</button><strong id="total"></strong></div>
+<label>实收金额（元）<input id="paid" inputmode="decimal" placeholder="请输入实收金额"></label>
+<button id="pay" class="primary">确认收款</button>
+<pre id="receipt"></pre><button hidden id="print">打印小票</button></aside>
+</main><script src="/pos.js"></script></html>

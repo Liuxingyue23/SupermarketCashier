@@ -1,0 +1,25 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_msvc2022_64
+      - run: cmake -S . -B build -DBUILD_TESTS=ON -A x64
+      - run: cmake --build build --config Release --parallel 4
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - run: cmake --install build --config Release --prefix stage
+      - run: windeployqt --release --no-translations stage/bin/SupermarketCashier.exe stage/bin/SupermarketAdminConsole.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SupermarketCashier-windows-x64
+          path: stage/bin/
