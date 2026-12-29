@@ -82,6 +82,10 @@ windeployqt --release --compiler-runtime --no-translations build/portable/bin/Su
 - 运行库是程序旁的 `goods.db`。程序和终端全部关闭后，备份整个运行数据目录，包括存在的 WAL 和 SHM 文件。仅在副本上升级，勿覆盖已投入使用的数据库。不要让旧程序打开新库。
 - 检测到异常价格、库存、预警值、商品标识或状态时，升级会停止。查看数据库旁的 `migration-errors-*.json`，对照备份在副本中修正后再试。报告可能含商品信息，请勿提交。
 - 保留历史账号与交易。旧版明文密码自动迁移为带随机盐的 PBKDF2 摘要，仍需自行修改旧默认密码。已导入过的示例库保留原分类。旧版曾物理删除的商品无法自动找回。
-- 不提交真实交易数据、证书私钥或导出报表。公开发布前需核实小组授权、示例图片、讲义及第三方运行库的分发条件。当前未为小组成果指定开源许可证。
+- 不提交真实交易数据、证书私钥或导出报表。
+
+## 许可证
+
+本项目源码采用 [MIT 许可证](LICENSE)，版权归 SupermarketCashier Contributors 所有。Qt 等第三方依赖遵循各自的许可条款，详见 [素材与依赖](ASSETS.md)。
 
 [团队贡献](TEAM.md) · [发布清单](RELEASE.md) · [架构与数据库](PROJECT_STRUCTURE.md) · [版本历史](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
